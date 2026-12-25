@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Maker: exam papers, made on a phone</title>
+<meta name="description" content="A phone app for schools. Teachers type, photograph or speak the questions, and get a print-ready exam paper. Also timetables, syllabuses and notices for parents.">
+<meta name="theme-color" content="#1b2f5b">
+<link rel="icon" href="images/icon.png">
+<link rel="canonical" href="https://muhammadanshal.github.io/paper-maker-demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper Maker: exam papers, made on a phone">
+<meta property="og:description" content="Teachers type, photograph or speak the questions, and get a print-ready exam paper. Watch the demo.">
+<meta property="og:url" content="https://muhammadanshal.github.io/paper-maker-demo/">
+<meta property="og:image" content="https://muhammadanshal.github.io/paper-maker-demo/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --navy: #1b2f5b; --ink: #1c2430; --dim: #566173; --line: #cfd6e1; --paper: #fff; --desk: #eef1f6; --mark: #ffbf4d; --ok: #1b6e41 }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", Roboto, system-ui, sans-serif }
+img, video { display: block; max-width: 100%; height: auto }
+a { color: var(--navy) }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px }
+.in { max-width: 1080px; margin: 0 auto; padding: 0 20px }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0 }
+
+header { background: var(--navy); color: #fff }
+.bar { display: flex; align-items: center; gap: 12px; padding-top: 16px; padding-bottom: 16px }
+.bar img { width: 40px; height: 40px; border-radius: 9px }
+.bar b { font-size: 1.125rem }
+.bar a { margin-left: auto; color: #fff; text-underline-offset: 4px; padding: 10px 0 }
+.top { display: grid; gap: 36px; padding-top: 24px; padding-bottom: 48px }
+h1 { font-size: clamp(2.125rem, 7.5vw, 3.5rem); letter-spacing: -.02em }
+.top p { font-size: 1.1875rem; max-width: 34em; margin: 18px 0 0; color: #dfe6f3 }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--mark); color: #221a08 }
+.btn.line { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px #8c9cc0 }
+.film { width: min(100%, 340px); margin: 0 auto }
+.film video { width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: #101d3b; box-shadow: 0 0 0 1px #45588a }
+.film p { font-size: .9375rem; margin: 12px 0 0; text-align: center }
+
+main.in { padding-top: 28px; padding-bottom: 8px }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 26px 20px 30px; margin-bottom: 20px }
+.q { display: flex; gap: .55em; font-size: 1.5rem; padding-bottom: 12px; border-bottom: 2px solid var(--ink) }
+.q span { color: var(--dim); font-weight: 600 }
+.sheet > p { max-width: 42em; margin: 16px 0 0 }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 30px 24px; margin: 24px 0 0; padding: 0; list-style: none }
+.shots h3, .more h3, dt { font-size: 1.125rem; font-weight: 700 }
+.shots p, .more p { margin: 6px 0 0 }
+.shots img { width: min(100%, 230px); border-radius: 18px; margin-bottom: 14px }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 22px 32px; margin-top: 30px }
+.names { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none }
+.names li { border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px; background: #f7f9fc }
+.sheet h3.sub { font-size: 1.0625rem; margin-top: 24px }
+dl { margin: 6px 0 0; max-width: 46em }
+dt { margin-top: 20px } dd { margin: 4px 0 0 }
+.times { columns: 2 230px; column-gap: 32px; margin: 16px 0 0; padding: 0; list-style: none }
+.times li { break-inside: avoid }
+.times a { display: flex; gap: 14px; padding: 9px 0; text-decoration: none; color: inherit; border-bottom: 1px solid #e6eaf1 }
+.times a:hover { color: var(--navy); text-decoration: underline }
+.times b { font-variant-numeric: tabular-nums; color: var(--navy); min-width: 2.6em }
+#contact { background: var(--navy); color: #fff; border: 0; border-radius: 14px; padding: 34px 22px 36px }
+#contact h2 { font-size: 1.75rem }
+#contact p { max-width: 38em; margin: 14px 0 0; color: #dfe6f3 }
+footer { color: var(--dim); font-size: .9375rem; padding: 14px 0 40px }
+footer p { margin: 6px 0 }
+@media (max-width: 559px) {
+  .shots { gap: 26px }
+  .shots li { display: grid; grid-template-columns: 42% 1fr; column-gap: 18px; align-content: start; grid-template-rows: auto 1fr }
+  .shots img { grid-row: 1 / 3; margin: 0; width: 100%; border-radius: 12px }
+}
+@media (min-width: 820px) {
+  .top { grid-template-columns: 1fr 330px; align-items: center; gap: 64px; padding-top: 30px; padding-bottom: 64px }
+  .sheet { padding: 38px 44px 44px }
+  #contact { padding: 48px 44px 52px }
+  .q { font-size: 1.75rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in bar"><img src="images/icon.png" alt="" width="40" height="40"><b>Paper Maker</b><a href="#contact">Contact</a></div>
+  <div class="in top">
+    <div>
+      <h1>Exam papers, made on a phone</h1>
+      <p>Teachers type, photograph or speak the questions. Paper Maker does the numbering, marks, answer lines and page breaks, and gives a paper that is ready to print. No computer and no Word.</p>
+      <div class="go"><a class="btn" href="#contact">Get it for your school</a><a class="btn line" href="#video" data-at="0">Watch the demo</a></div>
+    </div>
+    <div class="film" id="video">
+      <video controls playsinline preload="metadata" poster="images/poster.jpg" width="720" height="1280" src="paper-maker-demo.mp4"></video>
+      <p>Full demo, 6 min 50 s, in Urdu</p>
+    </div>
+  </div>
+</header>
+
+<main class="in">
+  <section class="sheet">
+    <h2 class="q"><span>Q1.</span> How does a teacher make a paper?</h2>
+    <p>In any of four ways, and they can be mixed in the same paper. Every question is a block that can be moved, copied or corrected at any time.</p>
+    <ul class="shots">
+      <li><img src="images/editor.jpg" width="440" height="794" loading="lazy" alt="A fill in the blanks question being filled in"><h3>Type</h3><p>Pick one of 14 kinds of question and fill it in.</p></li>
+      <li><img src="images/photo.jpg" width="440" height="794" loading="lazy" alt="A question read from a photo, with a doubtful word marked"><h3>Photo</h3><p>Take a picture of a handwritten paper. Words the app is unsure of are marked for the teacher to check.</p></li>
+      <li><img src="images/voice.jpg" width="440" height="794" loading="lazy" alt="An Urdu question made by speaking"><h3>Voice</h3><p>Speak in Urdu, English or Sindhi. Questions appear while you talk, and you can correct them by voice.</p></li>
+      <li><img src="images/pdf.jpg" width="440" height="794" loading="lazy" alt="Preview of the finished paper"><h3>Paste</h3><p>Paste text from WhatsApp or a chatbot. It becomes a paper like this one, without a word being changed.</p></li>
+    </ul>
+    <div class="more">
+      <div><h3>Made for real papers</h3><p>Fill in the blanks, true or false, multiple choice, matching, essays, sums, column arithmetic, picture grids, tables, clocks and fraction shapes.</p></div>
+      <div><h3>Checked before printing</h3><p>Marks that do not add up, a missing blank, or “any 5” with only four questions are pointed out. One tap goes to the place.</p></div>
+      <div><h3>PDF, picture or print</h3><p>With a black and white preview, and larger text for small children.</p></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2 class="q"><span>Q2.</span> What else does it make?</h2>
+    <ul class="shots">
+      <li><img src="images/timetable.jpg" width="440" height="794" loading="lazy" alt="An exam timetable, two copies on one sheet"><h3>Exam timetables</h3><p>Dates fill themselves in and skip Sundays. After a sudden holiday, one button moves every later paper.</p></li>
+      <li><img src="images/circular.jpg" width="440" height="794" loading="lazy" alt="A parent-teacher meeting notice"><h3>Notices for parents</h3><p>Holidays, meetings, fees, results, trips and more, in English, Urdu or both. Wrong weekdays and past dates are noticed.</p></li>
+      <li><img src="images/one-by-one.jpg" width="440" height="794" loading="lazy" alt="Sending a notice to parents one at a time"><h3>WhatsApp, one by one</h3><p>The app opens each parent’s chat with the message already written, and the teacher presses Send. No parent sees another parent’s number.</p></li>
+    </ul>
+    <div class="more">
+      <div><h3>Syllabuses</h3><p>One block for each subject, typed or pasted, then sent as a PDF.</p></div>
+      <div><h3>Notices to everyone at once</h3><p>Parents open the school’s link once and choose a class. After that, notices arrive as phone notifications.</p></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="subjects">
+    <h2 class="q"><span>Q3.</span> Which subjects and classes?</h2>
+    <h3 class="sub">Exam papers</h3>
+    <ul class="names"><li>English</li><li>English Grammar</li><li>Urdu</li><li>Sindhi</li><li>Math</li><li>Science</li><li>Physics</li><li>Chemistry</li><li>Computer</li><li>Social Studies (S.St)</li><li>Islamiat</li><li>Art</li></ul>
+    <h3 class="sub">Timetables and syllabuses: all of the above, and</h3>
+    <ul class="names"><li>English Literature</li><li>Urdu Grammar</li><li>Biology</li><li>General Knowledge (G.K)</li><li>Phonics</li><li>Nazra</li><li>Language Development</li></ul>
+    <p>Papers are for Class 1 to 8, in English, Urdu or Sindhi. Timetables, syllabuses and notices also cover Nursery, Junior and Senior.</p>
+  </section>
+
+  <section class="sheet">
+    <h2 class="q"><span>Q4.</span> What should a school know first?</h2>
+    <dl>
+      <dt>Which phones does it work on?</dt><dd>Android phones and iPhones. It opens from an icon on the home screen like any other app.</dd>
+      <dt>Does it need the internet?</dt><dd>Only for reading photos, voice and sending. Everything else works offline.</dd>
+      <dt>Where are the papers kept?</dt><dd>On the teacher’s own phone. A backup file can be saved to Drive or sent on WhatsApp. A photo or recording goes to Google’s AI only when a teacher uses photo reading or voice.</dd>
+      <dt>Does the AI write the questions?</dt><dd>No. It copies what the teacher wrote or said. The teacher checks it before printing, because handwriting can be misread.</dd>
+      <dt>Which language is the app in?</dt><dd>The buttons are in Roman Urdu, so that teachers can follow them easily.</dd>
+      <dt>Who was it made for?</dt><dd>Denovo Schooling System, Karachi.</dd>
+    </dl>
+  </section>
+
+  <section class="sheet">
+    <h2 class="q"><span>Q5.</span> Which part of the demo do you want to see?</h2>
+    <ul class="times">
+      <li><a href="#video" data-at="16.8"><b>0:16</b>Adding the app to the phone</a></li>
+      <li><a href="#video" data-at="32.6"><b>0:32</b>Home screen</a></li>
+      <li><a href="#video" data-at="46.6"><b>0:46</b>Starting a paper</a></li>
+      <li><a href="#video" data-at="57.4"><b>0:57</b>Adding questions</a></li>
+      <li><a href="#video" data-at="82.3"><b>1:22</b>Maths blocks</a></li>
+      <li><a href="#video" data-at="105.6"><b>1:45</b>Adding a picture</a></li>
+      <li><a href="#video" data-at="117.8"><b>1:57</b>Paper from a photo</a></li>
+      <li><a href="#video" data-at="147.6"><b>2:27</b>Paper by voice</a></li>
+      <li><a href="#video" data-at="194.4"><b>3:14</b>Paper from pasted text</a></li>
+      <li><a href="#video" data-at="206.9"><b>3:26</b>Automatic checks</a></li>
+      <li><a href="#video" data-at="219.6"><b>3:39</b>Previewing and sending</a></li>
+      <li><a href="#video" data-at="238.2"><b>3:58</b>Reusing old papers</a></li>
+      <li><a href="#video" data-at="251.1"><b>4:11</b>Timetable</a></li>
+      <li><a href="#video" data-at="278.2"><b>4:38</b>Syllabus</a></li>
+      <li><a href="#video" data-at="301.5"><b>5:01</b>Notices for parents</a></li>
+      <li><a href="#video" data-at="322.2"><b>5:22</b>WhatsApp, one by one</a></li>
+      <li><a href="#video" data-at="350.4"><b>5:50</b>Sending to everyone at once</a></li>
+      <li><a href="#video" data-at="375"><b>6:15</b>Backup and settings</a></li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="contact">
+    <h2>Want Paper Maker for your school?</h2>
+    <p>Send the name of your school, your city and the number of teachers. You will get a reply about setup and price.</p>
+    <!-- contact buttons -->
+    <div class="go"><a class="btn" href="https://github.com/MuhammadAnshal/paper-maker-demo/issues/new?title=Paper%20Maker%20for%20my%20school&amp;body=School%3A%0ACity%3A%0ANumber%20of%20teachers%3A%0A">Write to us on GitHub</a></div>
+    <p>Messages on GitHub are public, so please leave out phone numbers.</p>
+    <!-- /contact buttons -->
+  </section>
+</main>
+
+<footer class="in">
+  <p>© 2026 Muhammad Anshal. All rights reserved.</p>
+  <p>The names, numbers and papers in the pictures and the video are made up.</p>
+</footer>
+<script>
+const video = document.querySelector('video')
+for (const a of document.querySelectorAll('[data-at]')) a.addEventListener('click', () => { video.currentTime = Number(a.dataset.at); video.play().catch(() => {}) })
+</script>
+</body>
+</html>
