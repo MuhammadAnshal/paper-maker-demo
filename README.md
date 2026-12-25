@@ -35,7 +35,10 @@ Papers are for Class 1 to 8, in English, Urdu or Sindhi. Timetables, syllabuses 
 
 ## Get it for your school
 
-Paper Maker is a product for schools. For a demo, setup and price, [write to us here](https://github.com/MuhammadAnshal/paper-maker-demo/issues/new?title=Paper%20Maker%20for%20my%20school&body=School%3A%0ACity%3A%0ANumber%20of%20teachers%3A%0A) with the name of your school, your city and the number of teachers. Messages on GitHub are public, so please leave out phone numbers.
+Paper Maker is a product for schools. For a demo, setup and price, send the name of your school, your city and the number of teachers.
+
+- **WhatsApp:** [+92 316 2878165](https://wa.me/923162878165?text=Assalam%20o%20Alaikum%2C%20I%20want%20Paper%20Maker%20for%20my%20school.%0ASchool%3A%20%0ACity%3A%20%0ANumber%20of%20teachers%3A%20)
+- **Email:** [muhammadanshal4@gmail.com](mailto:muhammadanshal4@gmail.com)
 
 ---
 
